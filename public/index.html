@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land Deal Radar — Maharashtra &amp; Madhya Pradesh</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">◈</div>
+      <div>
+        <h1>Land Deal Radar</h1>
+        <p class="tag">Upcoming bank-auction land in Maharashtra &amp; Madhya Pradesh, ranked for future upside</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="updated" class="updated">Loading…</span>
+      <button id="refresh" class="btn">Refresh live data</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="method">
+    <h2>How the score works</h2>
+    <div class="method-grid">
+      <div><b>+30</b> In a main highway / ring-road corridor district</div>
+      <div><b>+20</b> In a secondary corridor district</div>
+      <div><b>+15</b> Notice mentions a highway, bypass or main road</div>
+      <div><b>+15</b> Land-type asset (not a flat or building)</div>
+      <div><b>+20</b> Reserve price below the state median for land</div>
+      <div><b>+10</b> Auction date is upcoming</div>
+      <div><b>+5</b> Survey / gat / khasra number given</div>
+    </div>
+    <p class="note">Score is a first filter only. It is not a valuation. Always check title, land record, zoning and acquisition notices before you bid.</p>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="trend" id="trend">
+    <h2>Land price history <span class="hint">1 year · 3 months · 1 month · now</span></h2>
+    <div id="trendTable"></div>
+    <p class="note" id="trendNote"></p>
+  </section>
+
+  <section class="controls">
+    <div class="tabs" id="stateTabs">
+      <button data-state="ALL" class="tab active">All states</button>
+      <button data-state="MH" class="tab">Maharashtra</button>
+      <button data-state="MP" class="tab">Madhya Pradesh</button>
+    </div>
+    <input id="search" type="search" placeholder="Search district, village, bank, survey no…">
+    <select id="sort" aria-label="Sort">
+      <option value="score">Top score first</option>
+      <option value="date">Auction date (soonest)</option>
+      <option value="price">Lowest reserve price</option>
+    </select>
+    <label class="check"><input id="landOnly" type="checkbox" checked> Land &amp; plots only</label>
+  </section>
+
+  <div id="statusLine" class="status-line"></div>
+  <section id="deals" class="deals"></section>
+  <div id="empty" class="empty" hidden>No listings match these filters.</div>
+
+  <section class="sources" id="sources">
+    <h2>Where the data comes from</h2>
+    <div class="source-grid">
+      <div class="source">
+        <a href="https://www.bankeauctions.com/" target="_blank" rel="noopener">bankeauctions.com</a>
+        <p>Public feed of bank and tribunal (SARFAESI / DRT) e-auctions. Private auction aggregator. Every card links to its listing page. The sale notice is the final proof.</p>
+      </div>
+      <div class="source">
+        <a href="https://www.magicbricks.com/" target="_blank" rel="noopener">magicbricks.com</a>
+        <p>One of India's large property portals. We use its locality plot rates (asking price, per square yard), published once a quarter.</p>
+      </div>
+      <div class="source">
+        <a href="https://www.gmore.app/" target="_blank" rel="noopener">gmore.app</a>
+        <p>Public farm land marketplace. We use its district asking price per acre, refreshed each month. Asking price, not a sale price.</p>
+      </div>
+      <div class="source">
+        <a href="https://easr.igrmaharashtra.gov.in/" target="_blank" rel="noopener">Maharashtra eASR</a>
+        <p>Official Maharashtra ready reckoner rates. Use it to check the government land value for stamp duty.</p>
+      </div>
+      <div class="source">
+        <a href="https://mpigr.gov.in/" target="_blank" rel="noopener">MP IGR</a>
+        <p>Official Madhya Pradesh registration portal. It publishes district collector guideline rates.</p>
+      </div>
+      <div class="source">
+        <a href="https://residex.nhbonline.org.in/" target="_blank" rel="noopener">NHB RESIDEX</a>
+        <p>National Housing Bank price index for 50 cities, published every quarter. Use it to cross-check the city trend.</p>
+      </div>
+    </div>
+    <p class="note">We link only to these known public sites. This site never asks for money, login or Aadhaar. Verify every listing on the government portal and in the bank's own sale notice before you pay any EMD.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Sources: public upcoming-auction feed of <a href="https://www.bankeauctions.com/" target="_blank" rel="noopener">bankeauctions.com</a>, plot rate trends of <a href="https://www.magicbricks.com/" target="_blank" rel="noopener">magicbricks.com</a>, and farm land prices of <a href="https://www.gmore.app/" target="_blank" rel="noopener">gmore.app</a>. Data is scraped live when you press Refresh. Listings can change or be withdrawn. Verify every listing in its sale notice before you pay any EMD.</p>
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
