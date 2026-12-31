@@ -88,7 +88,7 @@ Fill one sheet for each shortlisted plot. Write "Yes", "No", or "?" in each box.
 | Distance to planned junction or interchange | 3 | | |
 | Distance to growing town | 2 | | |
 | Water and electricity nearby | 2 | | |
-| Price vs nearby sale prices | 1 | | |
+| Price vs nearby sale prices | 2 | | |
 | Size and shape vs your budget | 1 | | |
 | Seller risk (auction = higher risk) | 1 | | |
 | **Total** | | | **/ 70** |
