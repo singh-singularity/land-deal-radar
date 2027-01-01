@@ -13,7 +13,7 @@
       <div class="logo" aria-hidden="true">◈</div>
       <div>
         <h1>Land Deal Radar</h1>
-        <p class="tag">Upcoming bank-auction land in Maharashtra &amp; Madhya Pradesh, ranked for future upside</p>
+        <p class="tag">Upcoming land auctions in Maharashtra &amp; Madhya Pradesh, from banks and government portals, ranked for future upside</p>
       </div>
     </div>
     <div class="top-actions">
@@ -53,6 +53,11 @@
       <button data-state="MP" class="tab">Madhya Pradesh</button>
     </div>
     <input id="search" type="search" placeholder="Search district, village, bank, survey no…">
+    <select id="kind" aria-label="Auction type">
+      <option value="all">Bank and government auctions</option>
+      <option value="bank">Bank e-auctions only</option>
+      <option value="govt">Government e-auctions only</option>
+    </select>
     <select id="sort" aria-label="Sort">
       <option value="score">Top score first</option>
       <option value="date">Auction date (soonest)</option>
@@ -71,6 +76,18 @@
       <div class="source">
         <a href="https://www.bankeauctions.com/" target="_blank" rel="noopener">bankeauctions.com</a>
         <p>Public feed of bank and tribunal (SARFAESI / DRT) e-auctions. Private auction aggregator. Every card links to its listing page. The sale notice is the final proof.</p>
+      </div>
+      <div class="source">
+        <a href="https://eauction.mhada.gov.in/" target="_blank" rel="noopener">MHADA e-auction</a>
+        <p>Official Government of Maharashtra e-auction portal of MHADA. We list its plots and land from the Mumbai, Nagpur, Pune, Nashik, Konkan and Sambhajinagar boards. Today these boards show only past auctions, so each card says "Bid date passed". New ones will show as open when MHADA posts them. The list gives no price. Open the board notice for the base price and EMD.</p>
+      </div>
+      <div class="source">
+        <a href="https://eauction.gov.in/" target="_blank" rel="noopener">eAuction India (eauction.gov.in)</a>
+        <p>Official Government of India e-auction portal run by NIC. Check link only. Its land list needs a captcha to open, so we cannot read it for you. Pick State Govt, then Govt of Maharashtra, then Land/Building.</p>
+      </div>
+      <div class="source">
+        <a href="https://www.mstcecommerce.com/auctionhome/propsearch/index.jsp" target="_blank" rel="noopener">MSTC property e-auction</a>
+        <p>MSTC Limited (Government of India). We read its public table of live and upcoming property auctions. Its search page also needs a captcha, so use the link to search by state and district.</p>
       </div>
       <div class="source">
         <a href="https://www.magicbricks.com/" target="_blank" rel="noopener">magicbricks.com</a>
@@ -97,7 +114,7 @@
   </section>
 
   <footer class="foot">
-    <p>Sources: public upcoming-auction feed of <a href="https://www.bankeauctions.com/" target="_blank" rel="noopener">bankeauctions.com</a>, plot rate trends of <a href="https://www.magicbricks.com/" target="_blank" rel="noopener">magicbricks.com</a>, and farm land prices of <a href="https://www.gmore.app/" target="_blank" rel="noopener">gmore.app</a>. Data is scraped live when you press Refresh. Listings can change or be withdrawn. Verify every listing in its sale notice before you pay any EMD.</p>
+    <p>Sources: public upcoming-auction feed of <a href="https://www.bankeauctions.com/" target="_blank" rel="noopener">bankeauctions.com</a>, e-auction listings of <a href="https://eauction.mhada.gov.in/" target="_blank" rel="noopener">MHADA</a> (Govt of Maharashtra), and land prices of <a href="https://www.magicbricks.com/" target="_blank" rel="noopener">magicbricks.com</a> and <a href="https://www.gmore.app/" target="_blank" rel="noopener">gmore.app</a>. Data is scraped live when you press Refresh. Listings can change or be withdrawn. Verify every listing in its sale notice before you pay any EMD.</p>
   </footer>
 </main>
 <script src="/app.js"></script>
