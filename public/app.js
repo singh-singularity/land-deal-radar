@@ -1,6 +1,6 @@
 'use strict';
 
-const state = { state: 'ALL', q: '', sort: 'score', landOnly: true };
+const state = { state: 'ALL', q: '', sort: 'score', landOnly: true, kind: 'all' };
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -28,12 +28,19 @@ function scoreClass(score) {
 function card(it) {
   const chips = [
     `<span class="chip state">${esc(it.stateName)}</span>`,
+    `<span class="chip kind">${it.kind === 'govt' ? 'Government e-auction' : 'Bank e-auction'}</span>`,
+    it.closed ? '<span class="chip closed">Bid date passed</span>' : '',
     `<span class="chip">${esc(it.city || 'Unknown')}</span>`,
     `<span class="chip">${esc(it.category || '—')}</span>`,
     `<span class="chip">${esc(it.act || '—')}</span>`,
     `<span class="chip grade">${esc(it.grade)}</span>`,
   ].join('');
   const why = (it.why || []).slice(0, 4).map((w) => `<li>${esc(w)}</li>`).join('');
+  const priceBlock = it.reservePrice
+    ? `<div class="price">${esc(inr(it.reservePrice))}</div>
+      <div class="sub">Reserve · EMD ${esc(inr(it.emd))}</div>`
+    : `<div class="price">—</div>
+      <div class="sub">Price not shown in the list. Open the notice.</div>`;
   return `
   <article class="card">
     <div class="score ${scoreClass(it.score)}">
@@ -43,14 +50,13 @@ function card(it) {
       </div>
     </div>
     <div class="body">
-      <h3>${esc(it.bank || 'Bank auction')} — ${esc(it.category || 'Property')}</h3>
+      <h3>${esc(it.bank || 'Auction')} — ${esc(it.category || 'Property')}</h3>
       <div class="meta">${chips}</div>
       <p class="desc" title="${esc(it.title)}">${esc(it.title)}</p>
       <ul class="why">${why}</ul>
     </div>
     <div class="side">
-      <div class="price">${esc(inr(it.reservePrice))}</div>
-      <div class="sub">Reserve · EMD ${esc(inr(it.emd))}</div>
+      ${priceBlock}
       <div class="sub">Auction: ${esc(it.auctionDate || '—')}</div>
       <a class="open" href="${esc(it.url)}" target="_blank" rel="noopener">Open listing ↗</a>
     </div>
@@ -61,6 +67,7 @@ async function loadDeals() {
   const params = new URLSearchParams({
     state: state.state,
     category: state.landOnly ? 'land' : 'all',
+    kind: state.kind,
     q: state.q,
     sort: state.sort,
   });
@@ -113,7 +120,16 @@ function renderTrend(data) {
   $('#trendTable').innerHTML = `<div class="trend-scroll"><table class="trend-tbl">${head}<tbody>${body}</tbody></table></div>`;
   const note = $('#trendNote');
   if (note) {
-    note.textContent = '— means the source does not publish that time window. MagicBricks publishes plot rates once a quarter, so it has no 1-month value. Values for 1 month, 3 months and 1 year from bank e-auctions and Gmore fill in as the tracker saves daily snapshots.' + (data.historyStart ? ` History starts ${data.historyStart}.` : '');
+    const om = data.oneMonth || {};
+    const parts = [];
+    parts.push('MagicBricks shows one row per city, with the number of localities used. It publishes plot rates once a quarter, so it has no 1-month value.');
+    if (om.filledRows) parts.push(`${om.filledRows} of ${om.totalRows} rows have a 1-month value.`);
+    else {
+      parts.push('Why the 1-month column is empty now: ' + (om.reason || 'no public source gives a land price from one month ago.') + (om.fillsFrom ? ` 1-month values start on ${om.fillsFrom}.` : ''));
+    }
+    parts.push('— means the source does not publish that time window.');
+    if (data.historyStart) parts.push(`Our snapshots start ${data.historyStart}.`);
+    note.textContent = parts.join(' ');
   }
 }
 
@@ -126,6 +142,7 @@ function renderStats(data) {
   const stats = [
     ['Listings tracked', c.total ?? 0],
     ['Land & plots', c.land ?? 0],
+    ['Government e-auctions', c.govt ?? 0],
     ['Maharashtra', c.MH ?? 0],
     ['MP', c.MP ?? 0],
     ['MH land', c.MH_land ?? 0],
@@ -151,6 +168,7 @@ function bind() {
     searchTimer = setTimeout(loadDeals, 250);
   });
   $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; loadDeals(); });
+  $('#kind').addEventListener('change', (e) => { state.kind = e.target.value; loadDeals(); });
   $('#landOnly').addEventListener('change', (e) => { state.landOnly = e.target.checked; loadDeals(); });
 
   $('#refresh').addEventListener('click', async () => {
