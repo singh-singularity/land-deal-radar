@@ -6,6 +6,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "scrape": "node server.js --scrape-only"
+    "scrape": "node server.js --scrape-only",
+    "snapshot": "node server.js --scrape-only"
   }
 }
