@@ -89,7 +89,10 @@ Cron and launchd use machine local time. Do not run the server job and a cron jo
 
 ## Files
 
-- `server.js` — scrapers, scoring, price history, API (`/api/deals`, `/api/trend`, `/api/refresh`, `/api/status`)
+- `server.js` — bank-auction scraper, scoring, API (`/api/deals`, `/api/trend`, `/api/refresh`, `/api/status`) and page server
+- `govt-auctions.js` — MHADA e-auction and MSTC scrapers
+- `market-prices.js` — MagicBricks and Gmore price scrapers
+- `price-history.js` — daily snapshots, snapshot schedule and the price history table
 - `public/` — single page UI
 - `data/` — local cache (created by the scrape, not tracked in git)
 - `bank-auction-land-checklist.md`, `plot-due-diligence-sheet.md` — checklists to use before bidding
